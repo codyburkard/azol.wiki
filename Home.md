@@ -15,7 +15,7 @@ azol provides much of the piping that is required to write security tools for Az
 - FOCI tokens: azol supports abuse of Family of Client ID OAuth clients
 - built-in clients: azol currently includes the following clients, with built-in support for OAuth2 and refreshing tokens between these clients.
   - ArmClient: call the https://management.azure.com API 
-  - GraphClient: call the https://graph.microsoft.com API
+  - [GraphClient](https://github.com/codyburkard/azol/wiki/Graph-Client): call the https://graph.microsoft.com API
   - KeyVaultClient: call the keyvault API
   - OAuthHTTPClient: A generic Microsoft identity platform client, which other clients inherit from.
 
