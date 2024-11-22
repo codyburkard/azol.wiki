@@ -31,7 +31,176 @@ In some cases, the Graph odata APIs are used to filter out the data or expand th
 
 Often, the Graph API pages responses. azol automatically pages the results of GraphAPI requests. This happens invisibly
 
-## GraphClient.get(), GraphClient.Post
+## GraphClient.get(), post(), patch(), put(), delete()
 
-If a graph api method is not directly supported by azol, the .get, .post, .put, .patch and .delete methods can be used to directly interact with the API
+If a Graph API method is not directly supported by azol, the .get, .post, .put, .patch and .delete methods can be used to directly interact with the API.
 
+***
+
+# GraphClient Methods
+
+## GraphClient.get_directory_role_definitions()
+
+Get all directory role definitions.
+
+### Parameters
+None
+
+### Returns
+`list[dict]` role definitions
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> role_definitions = graph_client.get_directory_role_definitions()
+>>> role_definitions 
+[{'displayName': 'Global Administrator', 'id': '62e90394-69f5-4237-9190-012177145e10', 'isBuiltIn': True, 'inheritsPermissionsFrom@odata.context': "https://graph.microsoft.com/beta/$metadata#roleManagement/directory/roleDefinitions('62e90394-69f5-4237-9190-012177145e10')/inheritsPermissionsFrom", 'inheritsPermissionsFrom': [{'id': '88d8e3e3-8f55-4a1e-953a-9b9898b8876b'}]},
+...]
+```
+
+## GraphClient.get_access_catalogs_roles(*catalogId*)
+
+Get all the roles assigned to a specific access catalog
+
+### Parameters
+
+ - catalogId: The ID of the catalog. Each catalog in Entra has its own unique ID
+
+### Returns
+`list[dict]` Role assignments for the catalog
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_access_catalogs_roles("00000000-0000-0000-0000-000000000000")
+
+```
+
+## GraphClient.get_access_packages()
+
+Get Entitlement Management Access Packages.
+
+### Parameters
+None
+
+### Returns
+
+`list[dict]` Access Packages from Entitlement Management
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_access_packages()
+```
+
+## GraphClient.get_entitlement_management_catalogs()
+Get Entitlement Management Catalogs.
+
+### Parameters
+None
+
+### Returns
+`list[dict]` Entitlement Management Catalogs
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_entitlement_management_catalogs()
+```
+
+## GraphClient.get_current_pim_eligibility()
+Get pim eligibility of the current principal.
+
+### Parameters
+None
+
+### Returns
+`list[dict]` PIM eligibility of the current principal
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_current_pim_eligibility()
+```
+
+
+## GraphClient.get_current_pim_activations()
+Get pim activations of the current principal.
+
+### Parameters
+None
+
+### Returns
+`list[dict]` PIM Activations of the current principal
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_current_pim_activations()
+```
+
+
+## GraphClient.get_active_pim_assignments()
+Get all active PIM sessions.
+
+### Parameters
+None
+
+### Returns
+`list[dict]` Current active PIM Assignments in the directory
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_active_pim_assignments()
+```
+
+
+## GraphClient.get_eligible_pim_assignments()
+Get all eligible PIM assignments.
+
+### Parameters
+None
+
+### Returns
+`list[dict]` All Eligible PIM Assignments in the directory
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_eligible_pim_assignments()
+```
+
+
+## GraphClient.()
+
+
+### Parameters
+
+
+### Returns
+`list[dict]` 
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.
+```
