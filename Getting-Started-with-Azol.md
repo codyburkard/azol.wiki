@@ -1,5 +1,3 @@
-# Getting Started with azol
-
 azol stands for "Azure Offensive Library". It is a python3 library that aims to be a swiss knife for Azure and Entra ID security testing and auditing.
 
 azol provides much of the piping that is required to write security tools for Azure and Entra. It supports the following high-level capabilities:
