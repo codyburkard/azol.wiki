@@ -80,6 +80,57 @@ Get all the roles assigned to a specific access catalog
 
 ```
 
+## GraphClient.create_package_policy(*policy*)
+Create policy for Entitlement Management Package
+
+### Parameters
+ - policy: a dict containing the entitlement management policy
+
+### Returns
+`dict` Entitlement Management Policy that was created
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.create_package_policy(policyObject)
+```
+
+## GraphClient.create_entitlement_management_package(*package*)
+Create Entitlement Management Pacakge
+
+### Parameters
+ - package: dictionary containing the entitlement management package definition
+
+### Returns
+`dict` A dictionary describing the entitlement management package
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.create_entitlement_management_package(package)
+```
+
+## GraphClient.create_entitlement_management_catalog(*catalog*)
+Create Entitlement Management Catalog
+
+### Parameters
+ - catalog: A dictionary containing the Entitlement Management catalog definition
+
+### Returns
+`list[dict]` A list of dictionaries containing the entitlement management catalog.
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.create_entitlement_management_catalog(catalog)
+```
+
 ## GraphClient.get_access_packages()
 
 Get Entitlement Management Access Packages.
