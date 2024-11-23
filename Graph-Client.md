@@ -238,20 +238,94 @@ None
 >>> graph_client.get_eligible_pim_assignments()
 ```
 
-
-## GraphClient.()
-
+## GraphClient.get_transitive_group_memberships(*group_id*)
+Get transitive group memberships of a specific group.
 
 ### Parameters
-
+ - group_id: The object ID of the group in Entra
 
 ### Returns
-`list[dict]` 
+`list[dict]` members of the group
 
 ### Usage
 ```
 >>> from azol import *
 >>> user=User("user@company.com")
 >>> graph_client=GraphClient(cred=user, tenant="company.com")
->>> graph_client.
+>>> graph_client.get_transitive_group_memberships("00000000-0000-0000-0000-000000000000")
 ```
+
+## GraphClient.get_all_users(*select=[]*)
+Get all users in the directory.
+
+### Parameters
+ - select: list[str] the JSON properties that should be returned. Uses an odata query.
+           By default, will only return the id and displayName of each user.
+           if None, return the entire user objects
+
+### Returns
+`list[dict]` users
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_all_users()
+```
+
+## GraphClient.get_all_service_principals(*select=[]*)
+Get all Service Principal objects in the directory.
+
+### Parameters
+ - select: list[str] the JSON properties that should be returned. Uses an odata query.
+           By default, will only return the id and displayName of each service principal.
+           if None, return the entire object
+
+### Returns
+`list[dict]` Entra Service Principals
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_all_service_principals(["id", "displayName", "appId"])
+```
+
+## GraphClient.get_all_applications(*select=[]*)
+Get all application objects in the directory.
+
+### Parameters
+ - select: list[str] the JSON properties that should be returned. Uses an odata query.
+           By default, will only return the id and displayName of each application.
+           if None, return the entire object
+
+### Returns
+`list[dict]` Entra Application Objects
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_all_applications()
+```
+
+## GraphClient.get_directory_role_assignments(*object=None*)
+Get all Entra ID role assignments in the directory, ignoring assignments through PIM
+
+### Parameters
+ - object: Search for role assignments on a single Entra Object ID. Uses odata filter
+
+### Returns
+`list[dict]` Entra Role Assignments
+
+### Usage
+```
+>>> from azol import *
+>>> user=User("user@company.com")
+>>> graph_client=GraphClient(cred=user, tenant="company.com")
+>>> graph_client.get_directory_role_assignments()
+```
+
