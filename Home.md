@@ -42,12 +42,7 @@ graph_client.get("/me")
 
 Try using the above code, replacing the username with one that you own. A browser will be opened to start a device code flow to log in to "Azure PowerShell" - by default, Azol spoofs the first party Azure PowerShell app when the User credential is used. This is easily configurable, but we will revisit this later.
 
-[screenshot]
-
 The above commands should return a python dictionary that contains the raw deserialized JSON response from the Graph API at https://graph.microsoft.com/beta/me.
-
-[screenshot]
-
 
 ### Configuring the User credential
 
